@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - 3D Avatars</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+        }
+        
+        #container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+        }
+        
+        #sidebar {
+            width: 300px;
+            background: #1a1a1a;
+            padding: 20px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        #canvas-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        
+        .agent-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .agent-btn {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .agent-btn:hover {
+            background: #3a3a3a;
+            border-color: #666;
+        }
+        
+        .agent-btn.active {
+            background: #4a4a4a;
+            border-color: #888;
+        }
+        
+        .status-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .status-btn {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+        
+        .status-btn:hover {
+            background: #3a3a3a;
+        }
+        
+        .status-btn.active {
+            background: #4a4a4a;
+        }
+        
+        .info-panel {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: auto;
+        }
+        
+        .info-panel h3 {
+            margin-bottom: 10px;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .info-panel p {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #aaa;
+        }
+        
+        .performance {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #0f0;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <h2>Agent Dashboard</h2>
+            
+            <div class="agent-selector">
+                <button class="agent-btn active" data-agent="robot">🤖 Robot</button>
+                <button class="agent-btn" data-agent="drone">🚁 Drone</button>
+                <button class="agent-btn" data-agent="hologram">💿 Hologram</button>
+            </div>
+            
+            <div class="status-selector">
+                <button class="status-btn active" data-status="idle">Idle Float</button>
+                <button class="status-btn" data-status="running">Running Glow</button>
+                <button class="status-btn" data-status="error">Error Shake</button>
+                <button class="status-btn" data-status="done">Done Pulse</button>
+            </div>
+            
+            <div class="info-panel">
+                <h3>Performance Info</h3>
+                <p>Low-poly optimized models with shared geometries</p>
+                <p>Dark theme colors for dashboard integration</p>
+                <p>Smooth 60fps animations</p>
+            </div>
+        </div>
+        
+        <div id="canvas-container">
+            <canvas id="canvas"></canvas>
+            <div class="performance" id="performance">FPS: 60</div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
+            }
+        }
+    </script>
+    
+    <script type="module" src="./js/agent-system.js"></script>
+</body>
+</html>
